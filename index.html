@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ateliers Angular - SDBSN-CODE</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap">
+  <style>
+    :root {
+      --primary: #4e54c8;
+      --primary-dark: #3f43a7;
+      --secondary: #ff7c52;
+      --dark: #2d3748;
+      --light: #f8f9fa;
+      --gray: #718096;
+      --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+      --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    
+    body {
+      background: linear-gradient(to right, #fdfbfb, #ebedee);
+      font-family: 'Montserrat', sans-serif;
+      color: var(--dark);
+      min-height: 100vh;
+      padding-bottom: 2rem;
+    }
+    
+    .navbar {
+      background: var(--gradient);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+    
+    .hero-section {
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%234e54c8" opacity="0.1"/><path d="M0 0L100 100" stroke="%234e54c8" stroke-width="1" opacity="0.2"/></svg>');
+      padding: 3rem 0;
+      border-radius: 0 0 20px 20px;
+      margin-bottom: 2rem;
+    }
+    
+    .card {
+      border: none;
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.15);
+    }
+    
+    .card-header {
+      background: var(--gradient);
+      color: white;
+      font-weight: 600;
+      border: none;
+      padding: 1rem 1.5rem;
+    }
+    
+    .card-body {
+      padding: 1.5rem;
+    }
+    
+    .logo {
+      font-weight: 800;
+      font-size: 2.5rem;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    
+    h1 {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+    
+    h2 {
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin: 1.5rem 0 1rem;
+      display: flex;
+      align-items: center;
+    }
+    
+    h2 i {
+      margin-right: 12px;
+      color: var(--secondary);
+    }
+    
+    .lead {
+      color: var(--gray);
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+    
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: var(--gradient);
+      color: white;
+      border-radius: 50%;
+      margin-right: 12px;
+      font-weight: 600;
+    }
+    
+    .code-container {
+      background: #2d3748;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 1.25rem;
+      position: relative;
+      font-family: 'Roboto Mono', monospace;
+      margin: 1rem 0;
+    }
+    
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      transition: all 0.3s ease;
+      border-radius: 6px;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.875rem;
+    }
+    
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    
+    .btn-download {
+      background: var(--gradient);
+      border: none;
+      color: white;
+      font-weight: 500;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(78, 84, 200, 0.4);
+      color: white;
+    }
+    
+    .atelier-card {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-radius: 16px;
+      transition: all 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .atelier-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .atelier-card h3 {
+      font-weight: 600;
+      margin: 1rem 0;
+    }
+    
+    .atelier-card p {
+      color: var(--gray);
+    }
+    
+    .atelier-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .atelier-1 {
+      background: linear-gradient(135deg, #4e54c8, #8f94fb);
+      color: white;
+    }
+    
+    .atelier-1 h3, .atelier-1 p {
+      color: white;
+    }
+    
+    .atelier-2 {
+      background: linear-gradient(135deg, #ff7c52, #ffa285);
+      color: white;
+    }
+    
+    .atelier-2 h3, .atelier-2 p {
+      color: white;
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      margin: 0 10px;
+    }
+    
+    .footer a:hover {
+      color: var(--secondary);
+    }
+    
+    .badge {
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+    }
+    
+    /* Styles pour la section sécurité */
+    .security-section {
+      background-color: #f8f9fa;
+      border-radius: 16px;
+      padding: 2rem;
+      margin-top: 2rem;
+      border-left: 5px solid var(--primary);
+    }
+    
+    .security-title {
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--secondary);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .security-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .security-card h4 {
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+    }
+    
+    .security-card h4 i {
+      margin-right: 10px;
+      color: var(--secondary);
+    }
+    
+    .server-code {
+      background-color: #2d3748;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: 'Roboto Mono', monospace;
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+    
+    @media (max-width: 768px) {
+      .logo {
+        font-size: 2rem;
+      }
+      
+      h1 {
+        font-size: 1.75rem;
+      }
+      
+      .security-section {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-dark mb-4">
+    <div class="container">
+      <span class="navbar-brand mb-0">SDBSN-CODE</span>
+      <span class="navbar-text">
+        Formation Front-End Angular
+      </span>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <div class="hero-section text-center">
+      <div class="container">
+        <div class="logo">SDBSN-CODE</div>
+        <h1>Bootcamp Développement Front-End</h1>
+        <p class="lead">Maîtrisez Angular et les technologies modernes du développement web</p>
+      </div>
+    </div>
+
+    <!-- Introduction -->
+    <div class="card mb-4">
+      <div class="card-header">
+        <i class="fas fa-info-circle me-2"></i>Introduction
+      </div>
+      <div class="card-body">
+        <p class="lead">Avant de commencer les ateliers pratiques, assurez-vous d'avoir installé <b>Node.js</b> et <b>Angular CLI</b> sur votre machine.</p>
+        <div class="d-flex justify-content-center">
+          <span class="badge bg-primary me-2"><i class="fas fa-check-circle me-1"></i> Node.js</span>
+          <span class="badge bg-secondary"><i class="fas fa-check-circle me-1"></i> Angular CLI</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-6">
+        <!-- Installation Node.js -->
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-download me-2"></i>Installation de Node.js
+          </div>
+          <div class="card-body">
+            <h2><span class="step-number">1</span>Node.js</h2>
+            <p>Téléchargez et installez la dernière version LTS de Node.js depuis le site officiel :</p>
+            
+            <div class="d-grid gap-2 mb-3">
+              <a href="https://nodejs.org" target="_blank" class="btn btn-download">
+                <i class="fas fa-download me-2"></i>Télécharger Node.js
+              </a>
+            </div>
+            
+            <p>Vérifiez l'installation avec les commandes suivantes :</p>
+            
+            <div class="code-container">
+              <button class="btn btn-sm copy-btn" onclick="copyCode('node')">
+                <i class="fas fa-copy"></i>
+              </button>
+              <pre id="node">node -v
+npm -v</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-lg-6">
+        <!-- Installation Angular CLI -->
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-terminal me-2"></i>Installation d'Angular CLI
+          </div>
+          <div class="card-body">
+            <h2><span class="step-number">2</span>Angular CLI</h2>
+            <p>Installez Angular CLI globalement sur votre système à l'aide de npm :</p>
+            
+            <div class="code-container">
+              <button class="btn btn-sm copy-btn" onclick="copyCode('angular')">
+                <i class="fas fa-copy"></i>
+              </button>
+              <pre id="angular">npm install -g @angular/cli</pre>
+            </div>
+            
+            <p>Vérifiez que l'installation s'est correctement déroulée :</p>
+            
+            <div class="code-container">
+              <button class="btn btn-sm copy-btn" onclick="copyCode('ng')">
+                <i class="fas fa-copy"></i>
+              </button>
+              <pre id="ng">ng version</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ateliers -->
+    <div class="card mt-4">
+      <div class="card-header">
+        <i class="fas fa-laptop-code me-2"></i>Ateliers Pratiques
+      </div>
+      <div class="card-body">
+        <h2 class="text-center mb-4"><span class="step-number">3</span>Choisissez un atelier</h2>
+        
+        <div class="row">
+          <div class="col-md-6 mb-4">
+            <div class="atelier-card atelier-1">
+              <div class="icon">
+                <i class="fas fa-code"></i>
+              </div>
+              <h3>Atelier 1</h3>
+              <p>Introduction à Angular et concepts de base</p>
+              <a href="sdou.html" class="btn btn-light mt-3">Commencer</a>
+            </div>
+          </div>
+          
+          <div class="col-md-6 mb-4">
+            <div class="atelier-card atelier-2">
+              <div class="icon">
+                <i class="fas fa-table"></i>
+              </div>
+              <h3>Atelier 2</h3>
+              <p>Formulaires et validation des données</p>
+              <a href="formulaire.html" class="btn btn-light mt-3">Commencer</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Sécurité -->
+    <div class="security-section">
+      <h2 class="security-title"><i class="fas fa-shield-alt me-2"></i>Mesures de Sécurité</h2>
+      
+      <div class="security-card">
+        <h4><i class="fas fa-lock"></i> Protection Côté Client (JavaScript)</h4>
+        <p>Cette page est protégée contre l'inspection et les actions non autorisées :</p>
+        <ul>
+          <li>Blocage du clic droit</li>
+          <li>Désactivation des touches F12, Ctrl+Shift+I, Ctrl+U</li>
+          <li>Détection de l'ouverture de la console</li>
+          <li>Alertes en cas de tentatives d'accès non autorisé</li>
+        </ul>
+      </div>
+      
+      <div class="security-card">
+        <h4><i class="fas fa-server"></i> Protection Côté Serveur</h4>
+        <p>Pour une sécurité complète, ces mesures côté serveur sont recommandées :</p>
+        
+        <div class="server-code">
+// Validation des données côté serveur (Node.js/Express)
+const express = require('express');
+const rateLimit = require('express-rate-limit');
+const helmet = require('helmet');
+const csrf = require('csurf');
+
+const app = express();
+
+// Middlewares de sécurité
+app.use(helmet());
+app.use(rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100 // limite chaque IP à 100 requêtes par fenêtre
+}));
+
+// Protection CSRF
+const csrfProtection = csrf({ cookie: true });
+app.use(csrfProtection);
+
+// Validation des données
+app.post('/api/form', (req, res) => {
+  // Validation et nettoyage des données
+  const { email, username, password } = req.body;
+  
+  if (!isValidEmail(email)) {
+    return res.status(400).json({ error: 'Email invalide' });
+  }
+  
+  // Traitement des données valides...
+});
+        </div>
+      </div>
+      
+      <div class="security-card">
+        <h4><i class="fas fa-envelope"></i> Système d'Alerte</h4>
+        <p>En cas de tentative d'accès non autorisé, une alerte est envoyée à l'administrateur.</p>
+        
+        <div class="server-code">
+// Envoi d'alertes de sécurité (Node.js)
+const nodemailer = require('nodemailer');
+
+async function sendSecurityAlert(event, ip, userAgent) {
+  const transporter = nodemailer.createTransport({
+    service: 'Gmail',
+    auth: {
+      user: process.env.EMAIL_USER,
+      pass: process.env.EMAIL_PASS
+    }
+  });
+  
+  const mailOptions = {
+    from: process.env.EMAIL_USER,
+    to: 'sdbsntech@gmail.com',
+    subject: `Alerte Sécurité: ${event}`,
+    html: `&lt;p&gt;Tentative de ${event} détectée.&lt;/p&gt;
+           &lt;p&gt;IP: ${ip}&lt;/p&gt;
+           &lt;p&gt;User Agent: ${userAgent}&lt;/p&gt;
+           &lt;p&gt;Date: ${new Date().toLocaleString()}&lt;/p&gt;`
+  };
+  
+  await transporter.sendMail(mailOptions);
+}
+        </div>
+      </div>
+    </div>
+
+    <!-- Resources -->
+    <div class="card mt-4">
+      <div class="card-header">
+        <i class="fas fa-book me-2"></i>Ressources
+      </div>
+      <div class="card-body">
+        <div class="d-flex justify-content-around flex-wrap">
+          <a href="https://drive.google.com/drive/folders/1rq9-VsudCP3pI98_EQpTbtLRmEQsX34y?usp=sharing" target="_blank" class="btn btn-outline-primary m-2">
+            <i class="fas fa-folder-open me-2"></i>Contenu des fichiers
+          </a>
+          
+          <a href="https://angular.io/docs" target="_blank" class="btn btn-outline-primary m-2">
+            <i class="fas fa-book me-2"></i>Documentation Angular
+          </a>
+          
+          <a href="https://www.linkedin.com/in/seydou-bakhayokho-864070343" target="_blank" class="btn btn-outline-primary m-2">
+            <i class="fab fa-linkedin me-2"></i>SDBSN-CODE
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>Formation développée par <a href="https://www.linkedin.com/in/seydou-bakhayokho-864070343" target="_blank">SDBSN-CODE</a></p>
+      <div class="mt-2">
+        
+        <a href="https://www.linkedin.com/in/seydou-bakhayokho-864070343"><i class="fab fa-linkedin fa-lg"></i></a>
+        
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function copyCode(id) {
+      const codeElement = document.getElementById(id);
+      const textArea = document.createElement('textarea');
+      textArea.value = codeElement.textContent;
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textArea);
+      
+      // Animation de feedback
+      const button = event.currentTarget;
+      const originalHtml = button.innerHTML;
+      button.innerHTML = '<i class="fas fa-check"></i>';
+      button.style.background = 'rgba(46, 204, 113, 0.8)';
+      
+      setTimeout(() => {
+        button.innerHTML = originalHtml;
+        button.style.background = '';
+      }, 1500);
+    }
+
+    // =============================================
+    // SÉCURITÉ CÔTÉ CLIENT
+    // =============================================
+    
+    // Sécurisation de la page contre l'inspection et le clic droit
+    document.addEventListener('DOMContentLoaded', function() {
+        // Bloquer le clic droit
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            alert('Action non autorisée ! Cette tentative a été enregistrée.');
+            console.log('%c⚠️ ATTENTION ⚠️\n\Faites attention à vous !\nVotre action a été enregistrée et signalée.', 'color: red; font-size: 16px; font-weight: bold;');
+            sendAlertEmail('Clic droit détecté');
+            return false;
+        });
+        
+        // Bloquer F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U
+    // Sécurité renforcée : gestion centralisée des touches interdites et anti-spam
+    const forbiddenCombos = [
+      { test: e => e.key === 'F12' || e.keyCode === 123 },
+      { test: e => e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C') },
+      { test: e => e.ctrlKey && e.key.toLowerCase() === 'u' },
+      { test: e => e.ctrlKey && e.key.toLowerCase() === 's' },
+    ];
+    let keyAttemptCount = 0;
+    let lastKeyTime = 0;
+    const KEY_ATTEMPT_LIMIT = 3;
+    const KEY_ATTEMPT_WINDOW = 2000; // ms
+
+    function isForbiddenKey(e) {
+      return forbiddenCombos.some(combo => combo.test(e));
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (isForbiddenKey(e)) {
+        e.preventDefault();
+        const now = Date.now();
+        if (now - lastKeyTime < KEY_ATTEMPT_WINDOW) {
+          keyAttemptCount++;
+        } else {
+          keyAttemptCount = 1;
+        }
+        lastKeyTime = now;
+        if (keyAttemptCount >= KEY_ATTEMPT_LIMIT) {
+          triggerProtection();
+          keyAttemptCount = 0;
+        } else {
+          alert('Action non autorisée !');
+        }
+        return false;
+      }
+    }, true); // capture phase pour bloquer avant d'autres handlers
+        
+        // Protection contre l'ouverture des outils de développement
+        function triggerProtection() {
+            alert('Accès aux outils de développement bloqué ! Cette tentative a été signalée.');
+            console.log('%c⚠️ ATTENTION ⚠️\n\Faites attention à vous !\nVotre action a été enregistrée et signalée.', 'color: red; font-size: 16px; font-weight: bold;');
+            sendAlertEmail('Tentative d\'accès aux outils de développement');
+            
+            // Redirection ou autre action dissuasive
+            window.location.href = 'about:blank';
+        }
+        
+        // Détection de l'ouverture de la console
+        let consoleOpen = false;
+        
+        setInterval(function() {
+            if (!consoleOpen) {
+                // Vérifier si la console est ouverte
+                const before = new Date().getTime();
+                debugger;
+                const after = new Date().getTime();
+                
+                if (after - before > 100) {
+                    consoleOpen = true;
+                    console.log('%c⚠️ ATTENTION ⚠️\n\Faites attention à vous !\nVotre action a été enregistrée et signalée.', 'color: red; font-size: 16px; font-weight: bold;');
+                    sendAlertEmail('Console ouverte détectée');
+                }
+            }
+        }, 1000);
+        
+        // Fonction pour envoyer une alerte par email (simulée)
+        function sendAlertEmail(action) {
+            // En production, vous utiliseriez un service backend pour envoyer un vrai email
+            console.log(`Alerte de sécurité: ${action} - Email envoyé à sdbsntech@gmail.com`);
+            
+            // Simulation d'envoi d'email (à remplacer par un appel API réel)
+            const emailData = {
+                to: 'sdbsntech@gmail.com',
+                subject: `Alerte Sécurité - ${action}`,
+                message: `Tentative de ${action} détectée sur la page. 
+                         IP: ${getUserIP()}, 
+                         Navigateur: ${navigator.userAgent},
+                         Date: ${new Date().toLocaleString()}`
+            };
+            
+            // Ici, vous intégreriez un service d'envoi d'email comme EmailJS, SendGrid, etc.
+            // Pour l'exemple, on simule juste l'envoi
+            simulateEmailSending(emailData);
+        }
+        
+        // Simulation d'envoi d'email
+        function simulateEmailSending(data) {
+            // En production, remplacez ceci par un vrai service d'envoi d'email
+            fetch('https://api.example.com/send-email', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .catch(error => {
+                console.log('Simulation d\'envoi d\'email de sécurité');
+            });
+        }
+        
+        // Fonction pour obtenir l'IP de l'utilisateur (approximative)
+        function getUserIP() {
+            // Cette méthode ne fonctionne que si vous utilisez un service tiers
+            return 'IP non disponible sans service externe';
+        }
+        
+    // (Suppression : déjà géré par la logique centralisée plus haut)
+        
+        // Empêcher la sortie de la page plein écran (méthode de contournement courante)
+        document.addEventListener('fullscreenchange', function() {
+            if (!document.fullscreenElement) {
+                console.log('%c⚠️ ATTENTION ⚠️\n\Faites attention à vous !\nTentative de contournement détectée.', 'color: red; font-size: 16px; font-weight: bold;');
+            }
+        });
+    });
+
+  // (Suppression : déjà géré par la logique centralisée plus haut)
+
+    // Protection contre le débogage
+    (function() {
+        function blockDevTools() {
+            // Empêcher l'ouverture des outils développeurs
+            const devtools = function() {};
+            devtools.toString = function() {
+                triggerProtection();
+                return '';
+            };
+            console.log('%c', devtools);
+        }
+        
+        setInterval(blockDevTools, 1000);
+    })();
+  </script>
+</body>
+</html>

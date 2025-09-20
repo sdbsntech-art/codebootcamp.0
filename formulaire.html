@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier 2 : Contrôle Formulaire Angular</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #4361ee;
+      --secondary-color: #3a0ca3;
+      --accent-color: #f72585;
+      --light-color: #f8f9fa;
+      --dark-color: #212529;
+      --success-color: #2ecc71;
+    }
+  .code{
+        background-color: #e9ecef;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: 'Fira Code', monospace;
+        font-size: 0.95em;
+  }
+    
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+      color: var(--dark-color);
+      min-height: 100vh;
+      padding-bottom: 2rem;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      padding: 2rem 0;
+      margin-bottom: 2rem;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .step-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .step-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+    
+    .step-header {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+    }
+    
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border-radius: 50%;
+      margin-right: 12px;
+      font-weight: 700;
+    }
+    
+    .step-body {
+      padding: 1.5rem;
+    }
+    
+    pre {
+      background: #2d3748;
+      color: #e2e8f0;
+      padding: 1.25rem;
+      border-radius: 10px;
+      position: relative;
+      overflow-x: auto;
+      font-family: 'Fira Code', monospace;
+      margin: 1rem 0;
+    }
+    
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      transition: all 0.3s ease;
+      border-radius: 6px;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.875rem;
+    }
+    
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    
+    .warning-box {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 1rem;
+      border-radius: 4px;
+      margin: 1rem 0;
+    }
+    
+    .code-explanation {
+      background: #f8f9fa;
+      border-left: 4px solid var(--primary-color);
+      padding: 1rem;
+      border-radius: 4px;
+      margin: 1rem 0;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-weight: 500;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(67, 97, 238, 0.4);
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    
+    .footer a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      margin: 0 10px;
+    }
+    
+    .footer a:hover {
+      color: var(--secondary-color);
+    }
+    
+    @media (max-width: 768px) {
+      .step-body {
+        padding: 1rem;
+      }
+      
+      pre {
+        padding: 1rem;
+        font-size: 0.875rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="container">
+      <h1 class="text-center mb-3">Atelier 2 : Création et Validation d'un Formulaire</h1>
+      <p class="text-center lead mb-0">Apprenez à créer et valider des formulaires avec Angular</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Introduction -->
+    <div class="alert alert-info mb-4">
+      <i class="fas fa-info-circle me-2"></i>
+      <strong>Note importante :</strong> Avant de commencer, exécutez PowerShell en mode Administrateur et tapez la commande suivante :
+      <span class="text-danger fw-bold">Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</span>
+    </div>
+
+    <!-- Étape 1 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-number">1</span>
+        Créer un nouveau projet Angular
+      </div>
+      <div class="step-body">
+        <pre id="step1"><code>ng new creation-compte --standalone --style=css --routing=false</code></pre>
+        <button class="btn btn-primary" onclick="copyCode('step1')">
+          <i class="fas fa-copy me-2"></i>Copier la commande
+        </button>
+      </div>
+    </div>
+
+    <!-- Étape 2 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-number">2</span>
+        Aller dans le dossier du projet
+      </div>
+      <div class="step-body">
+        <pre id="step2"><code>cd creation-compte</code></pre>
+        <button class="btn btn-primary" onclick="copyCode('step2')">
+          <i class="fas fa-copy me-2"></i>Copier la commande
+        </button>
+      </div>
+    </div>
+
+    <!-- Étape 3 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-number">3</span>
+        Installer Bootstrap
+      </div>
+      <div class="step-body">
+        <pre id="step3"><code>npm install bootstrap</code></pre>
+        <button class="btn btn-primary" onclick="copyCode('step3')">
+          <i class="fas fa-copy me-2"></i>Copier la commande
+        </button>
+        <div class="code-explanation mt-3">
+          <p class="mb-0">➡️ Puis ajouter dans <code class="code">angular.json</code> :</p>
+        </div>
+        <pre id="step4"><code>"styles": [
+  "node_modules/bootstrap/dist/css/bootstrap.min.css",
+  "src/styles.css"
+]</code></pre>
+        <button class="btn btn-primary" onclick="copyCode('step4')">
+          <i class="fas fa-copy me-2"></i>Copier le code
+        </button>
+      </div>
+    </div>
+
+    <!-- Étape 4 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-number">4</span>
+        Créer le fichier <code class="code">app.component.html</code>
+      </div>
+      <div class="step-body">
+        <pre id="htmlCode"><code>&lt;div class="d-flex justify-content-center align-items-center min-vh-100 bg-light"&gt;
+  &lt;div class="card shadow-lg p-4 w-100" style="max-width: 500px;"&gt;
+    &lt;div class="text-center mb-3"&gt;
+      &lt;img src="https://dummyimage.com/200x80/007bff/ffffff&text=LOGO" 
+           alt="Logo Entreprise" class="img-fluid" style="max-height: 80px;"&gt;
+    &lt;/div&gt;
+    &lt;h3 class="text-center mb-4"&gt;Créer un compte&lt;/h3&gt;
+
+    &lt;div *ngIf="success" class="alert alert-success alert-dismissible fade show" role="alert"&gt;
+      &lt;strong&gt;Félicitations !&lt;/strong&gt; Votre compte a été créé avec succès !
+      &lt;button type="button" class="btn-close" aria-label="Close" (click)="closeAlert()"&gt;&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;form [formGroup]="registerForm" (ngSubmit)="onSubmit()"&gt;
+      &lt;div class="mb-3"&gt;
+        &lt;label class="form-label"&gt;Nom complet&lt;/label&gt;
+        &lt;input type="text" formControlName="fullName" class="form-control"&gt;
+        &lt;small class="text-danger" *ngIf="f['fullName'].invalid && f['fullName'].touched"&gt;
+          Nom complet requis (min. 3 caractères).
+        &lt;/small&gt;
+      &lt;/div&gt;
+
+      &lt;div class="mb-3"&gt;
+        &lt;label class="form-label"&gt;Nom d'utilisateur&lt;/label&gt;
+        &lt;input type="text" formControlName="username" class="form-control"&gt;
+        &lt;small class="text-danger" *ngIf="f['username'].invalid && f['username'].touched"&gt;
+          Nom d'utilisateur requis.
+        &lt;/small&gt;
+      &lt;/div&gt;
+
+      &lt;div class="mb-3"&gt;
+        &lt;label class="form-label"&gt;Email&lt;/label&gt;
+        &lt;input type="email" formControlName="email" class="form-control"&gt;
+        &lt;small class="text-danger" *ngIf="f['email'].invalid && f['email'].touched"&gt;
+          Email valide requis.
+        &lt;/small&gt;
+      &lt;/div&gt;
+
+      &lt;div class="mb-3"&gt;
+        &lt;label class="form-label"&gt;Téléphone&lt;/label&gt;
+        &lt;input type="tel" formControlName="phone" class="form-control" placeholder="+221770000000"&gt;
+        &lt;small class="text-danger" *ngIf="f['phone'].invalid && f['phone'].touched"&gt;
+          Numéro requis au format international (+221...).
+        &lt;/small&gt;
+      &lt;/div&gt;
+
+      &lt;div class="mb-3"&gt;
+        &lt;label class="form-label"&gt;Mot de passe&lt;/label&gt;
+        &lt;input type="password" formControlName="password" class="form-control"&gt;
+        &lt;small class="text-danger" *ngIf="f['password'].errors?.['pattern'] && f['password'].touched"&gt;
+          Min. 8 caractères, avec 1 majuscule, 1 chiffre et 1 caractère spécial.
+        &lt;/small&gt;
+      &lt;/div&gt;
+
+      &lt;div class="mb-3"&gt;
+        &lt;label class="form-label"&gt;Confirmer mot de passe&lt;/label&gt;
+        &lt;input type="password" formControlName="confirmPassword" class="form-control"&gt;
+        &lt;small class="text-danger" *ngIf="registerForm.errors?.['passwordMismatch'] && f['confirmPassword'].touched"&gt;
+          Les mots de passe ne correspondent pas.
+        &lt;/small&gt;
+      &lt;/div&gt;
+
+      &lt;button class="btn btn-primary w-100" type="submit" [disabled]="registerForm.invalid"&gt;
+        Créer le compte
+      &lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <button class="btn btn-primary" onclick="copyCode('htmlCode')">
+          <i class="fas fa-copy me-2"></i>Copier le code HTML
+        </button>
+      </div>
+    </div>
+
+    <!-- Étape 5 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-number">5</span>
+        Créer le fichier <code class="code">app.component.ts</code>
+      </div>
+      <div class="step-body">
+        <pre id="tsCode"><code>import { Component } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule],
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  registerForm: FormGroup;
+  success = false;
+
+  constructor(private fb: FormBuilder) {
+    this.registerForm = this.fb.group({
+      fullName: ['', [Validators.required, Validators.minLength(3)]],
+      username: ['', [Validators.required, Validators.minLength(3)]],
+      email: ['', [Validators.required, Validators.email]],
+      phone: ['', [Validators.required, Validators.pattern(/^\+\d{10,15}$/)]],
+      password: ['', [
+        Validators.required,
+        Validators.minLength(8),
+        Validators.pattern(/^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])/)
+      ]],
+      confirmPassword: ['', Validators.required]
+    }, { validators: this.passwordMatchValidator });
+  }
+
+  get f() {
+    return this.registerForm.controls;
+  }
+
+  passwordMatchValidator(form: FormGroup) {
+    const pass = form.get('password')?.value;
+    const confirm = form.get('confirmPassword')?.value;
+    return pass === confirm ? null : { passwordMismatch: true };
+  }
+
+  onSubmit() {
+    if (this.registerForm.valid) {
+      this.success = true;
+      console.log('Compte créé :', this.registerForm.value);
+      this.registerForm.reset();
+    }
+  }
+
+  closeAlert() {
+    this.success = false;
+  }
+}</code></pre>
+        <button class="btn btn-primary" onclick="copyCode('tsCode')">
+          <i class="fas fa-copy me-2"></i>Copier le code TypeScript
+        </button>
+      </div>
+    </div>
+
+    <!-- Étape 6 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-number">6</span>
+        Créer le fichier <code class="code">app.component.css</code>
+      </div>
+      <div class="step-body">
+        <pre id="cssCode"><code>body {
+  background-color: #f8f9fa;
+}
+
+.card {
+  border-radius: 12px;
+}
+
+button {
+  font-weight: bold;
+}</code></pre>
+        <button class="btn btn-primary" onclick="copyCode('cssCode')">
+          <i class="fas fa-copy me-2"></i>Copier le code CSS
+        </button>
+      </div>
+    </div>
+
+    <!-- Étape 7 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-number">7</span>
+        Modifier <code class="code">main.ts</code>
+      </div>
+      <div class="step-body">
+        <pre id="mainCode"><code>import { bootstrapApplication } from '@angular/platform-browser';
+import { AppComponent } from './app/app.component';
+import { importProvidersFrom } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
+
+bootstrapApplication(AppComponent, {
+  providers: [importProvidersFrom(ReactiveFormsModule)]
+}).catch(err => console.error(err));</code></pre>
+        <button class="btn btn-primary" onclick="copyCode('mainCode')">
+          <i class="fas fa-copy me-2"></i>Copier le code
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>Formation développée par <a href="https://www.linkedin.com/in/seydou-bakhayokho-864070343" target="_blank">SDBSN-CODE</a></p>
+      <div class="mt-2">
+        
+        <a href="https://www.linkedin.com/in/seydou-bakhayokho-864070343"><i class="fab fa-linkedin fa-lg me-3"></i></a>
+        
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function copyCode(id) {
+      const codeElement = document.getElementById(id);
+      const textArea = document.createElement('textarea');
+      textArea.value = codeElement.textContent;
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textArea);
+      
+      // Animation de feedback
+      const button = event.currentTarget;
+      const originalHtml = button.innerHTML;
+      button.innerHTML = '<i class="fas fa-check me-2"></i>Copié !';
+      button.classList.add('btn-success');
+      
+      setTimeout(() => {
+        button.innerHTML = originalHtml;
+        button.classList.remove('btn-success');
+      }, 1500);
+    }
+  </script>
+  <script src="sdou.js"></script>
+
+</body>
+</html>

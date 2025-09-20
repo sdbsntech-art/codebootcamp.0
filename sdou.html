@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutoriel API Polygon.io avec Angular</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #4361ee;
+      --secondary-color: #3a0ca3;
+      --accent-color: #f72585;
+      --light-color: #f8f9fa;
+      --dark-color: #212529;
+      --success-color: #2ecc71;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+      color: var(--dark-color);
+      min-height: 100vh;
+      padding-bottom: 2rem;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      padding: 2rem 0;
+      margin-bottom: 2rem;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .step-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .step-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+    
+    .step-header {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+    }
+    
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border-radius: 50%;
+      margin-right: 12px;
+      font-weight: 700;
+    }
+    
+    .step-body {
+      padding: 1.5rem;
+    }
+    
+    pre {
+      background: #2d3748;
+      color: #e2e8f0;
+      padding: 1.25rem;
+      border-radius: 10px;
+      position: relative;
+      overflow-x: auto;
+      font-family: 'Fira Code', monospace;
+      margin: 1rem 0;
+    }
+    
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      transition: all 0.3s ease;
+      border-radius: 6px;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.875rem;
+    }
+    
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    
+    .info-box {
+      background: #d1ecf1;
+      border-left: 4px solid #0dcaf0;
+      padding: 1rem;
+      border-radius: 4px;
+      margin: 1rem 0;
+    }
+    
+    .code-explanation {
+      background: #f8f9fa;
+      border-left: 4px solid var(--primary-color);
+      padding: 1rem;
+      border-radius: 4px;
+      margin: 1rem 0;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-weight: 500;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(67, 97, 238, 0.4);
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    
+    .footer a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      margin: 0 10px;
+    }
+    
+    .footer a:hover {
+      color: var(--secondary-color);
+    }
+    
+    .api-key-box {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 1rem;
+      border-radius: 4px;
+      margin: 1rem 0;
+    }
+    
+    @media (max-width: 768px) {
+      .step-body {
+        padding: 1rem;
+      }
+      
+      pre {
+        padding: 1rem;
+        font-size: 0.875rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="container">
+      <h1 class="text-center mb-3">Intégration API : Angular + Polygon.io</h1>
+      <p class="text-center lead mb-0">Apprenez à intégrer des données financières dans votre application Angular</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Introduction -->
+    <div class="info-box mb-4">
+      <i class="fas fa-info-circle me-2"></i>
+      <strong>À propos de Polygon.io :</strong> Polygon.io fournit des données financières en temps réel et historiques pour les actions, forex, crypto-monnaies et plus encore.
+    </div>
+
+    <!-- Étape 1 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-number">1</span>
+        Créer l'application Angular
+      </div>
+      <div class="step-body">
+        <p>Commencez par créer une nouvelle application Angular en ligne de commande :</p>
+        <pre id="code1"><code>ng new polygon-app --standalone --style=css --routing=false
+cd polygon-app</code></pre>
+        <button class="btn btn-primary" onclick="copyCode('code1')">
+          <i class="fas fa-copy me-2"></i>Copier la commande
+        </button>
+      </div>
+    </div>
+
+    <!-- Étape 2 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-number">2</span>
+        Installer Bootstrap
+      </div>
+      <div class="step-body">
+        <p>Ajoutez Bootstrap pour améliorer l'affichage :</p>
+        <pre id="code2"><code>npm install bootstrap</code></pre>
+        <button class="btn btn-primary" onclick="copyCode('code2')">
+          <i class="fas fa-copy me-2"></i>Copier la commande
+        </button>
+        <div class="code-explanation mt-3">
+          <p class="mb-0">➡️ Puis ajoutez dans <code>angular.json</code> :</p>
+        </div>
+        <pre id="code3"><code>"styles": [
+  "node_modules/bootstrap/dist/css/bootstrap.min.css",
+  "src/styles.css"
+]</code></pre>
+        <button class="btn btn-primary" onclick="copyCode('code3')">
+          <i class="fas fa-copy me-2"></i>Copier le code
+        </button>
+      </div>
+    </div>
+
+    <!-- Étape 3 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-number">3</span>
+        Créer un service pour appeler l'API Polygon
+      </div>
+      <div class="step-body">
+        <p>Générez un service Angular :</p>
+        <pre id="code4"><code>ng generate service polygon</code></pre>
+        <button class="btn btn-primary" onclick="copyCode('code4')">
+          <i class="fas fa-copy me-2"></i>Copier la commande
+        </button>
+        <div class="api-key-box mt-3">
+          <i class="fas fa-key me-2"></i>
+          <strong>Clé API :</strong> Utilisez cette clé pour accéder à l'API Polygon.io
+        </div>
+        <p>Ouvrez <code>src/app/polygon.service.ts</code> et copiez :</p>
+        <pre id="code5"><code>import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class PolygonService {
+  private apiKey = "r6r54SkzNjCK2bBi1iQQ2gAom6q1BOmK";
+  private baseUrl = "https://api.polygon.io/v3/reference/tickers";
+
+  constructor(private http: HttpClient) {}
+
+  getTickers(limit = 20): Observable<any> {
+    return this.http.get(`${this.baseUrl}?market=stocks&active=true&limit=${limit}&apiKey=${this.apiKey}`);
+  }
+}</code></pre>
+        <button class="btn btn-primary" onclick="copyCode('code5')">
+          <i class="fas fa-copy me-2"></i>Copier le code
+        </button>
+      </div>
+    </div>
+
+    <!-- Étape 4 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-number">4</span>
+        Modifier AppComponent
+      </div>
+      <div class="step-body">
+        <p>Ouvrez <code>src/app/app.component.ts</code> et copiez :</p>
+        <pre id="code6"><code>import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
+import { PolygonService } from './polygon.service';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule, HttpClientModule],
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  stocks: any[] = [];
+  loading = false;
+
+  constructor(private polygon: PolygonService) {}
+
+  loadData() {
+    this.loading = true;
+    this.polygon.getTickers(50).subscribe({
+      next: (data: any) => {
+        this.stocks = data.results || [];
+        this.loading = false;
+      },
+      error: () => {
+        this.stocks = [];
+        this.loading = false;
+      }
+    });
+  }
+}</code></pre>
+        <button class="btn btn-primary" onclick="copyCode('code6')">
+          <i class="fas fa-copy me-2"></i>Copier le code
+        </button>
+      </div>
+    </div>
+
+    <!-- Étape 5 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-number">5</span>
+        Interface utilisateur
+      </div>
+      <div class="step-body">
+        <p>Ouvrez <code>src/app/app.component.html</code> et copiez :</p>
+        <pre id="code7"><code>&lt;div class="container py-4"&gt;
+  &lt;h1 class="mb-3"&gt;📊 Données boursières&lt;/h1&gt;
+  &lt;button class="btn btn-primary mb-3" (click)="loadData()"&gt;
+    Charger les données
+  &lt;/button&gt;
+
+  &lt;div *ngIf="loading" class="alert alert-info"&gt;Chargement...&lt;/div&gt;
+
+  &lt;table class="table table-striped" *ngIf="stocks.length"&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;#&lt;/th&gt;
+        &lt;th&gt;Symbole&lt;/th&gt;
+        &lt;th&gt;Nom&lt;/th&gt;
+        &lt;th&gt;Marché&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr *ngFor="let stock of stocks; let i = index"&gt;
+        &lt;td&gt;{{ i+1 }}&lt;/td&gt;
+        &lt;td&gt;{{ stock.ticker }}&lt;/td&gt;
+        &lt;td&gt;{{ stock.name }}&lt;/td&gt;
+        &lt;td&gt;{{ stock.market }}&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+
+  &lt;div *ngIf="!loading && !stocks.length" class="alert alert-warning"&gt;
+    Aucune donnée chargée
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <button class="btn btn-primary" onclick="copyCode('code7')">
+          <i class="fas fa-copy me-2"></i>Copier le code
+        </button>
+      </div>
+    </div>
+
+    <!-- Étape 6 -->
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-number">6</span>
+        Lancer l'application
+      </div>
+      <div class="step-body">
+        <p>Exécutez la commande suivante pour lancer l'application :</p>
+        <pre id="code8"><code>ng serve -o</code></pre>
+        <button class="btn btn-primary" onclick="copyCode('code8')">
+          <i class="fas fa-copy me-2"></i>Copier la commande
+        </button>
+      </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="alert alert-success mt-4">
+      <h4 class="alert-heading"><i class="fas fa-check-circle me-2"></i>Félicitations !</h4>
+      <p class="mb-0">Vous avez maintenant une application Angular qui affiche des données boursières via Polygon.io 🎉</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>Formation développée par <a href="https://www.linkedin.com/in/seydou-bakhayokho-864070343" target="_blank">SDBSN-CODE</a></p>
+      <div class="mt-2">
+        
+        <a href="https://www.linkedin.com/in/seydou-bakhayokho-864070343"><i class="fab fa-linkedin fa-lg me-3"></i></a>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function copyCode(id) {
+      const codeElement = document.getElementById(id);
+      const textArea = document.createElement('textarea');
+      textArea.value = codeElement.textContent;
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textArea);
+      
+      // Animation de feedback
+      const button = event.currentTarget;
+      const originalHtml = button.innerHTML;
+      button.innerHTML = '<i class="fas fa-check me-2"></i>Copié !';
+      button.classList.add('btn-success');
+      
+      setTimeout(() => {
+        button.innerHTML = originalHtml;
+        button.classList.remove('btn-success');
+      }, 1500);
+    }
+  </script>
+  <script src="sdou.js"></script>
+
+</body>
+</html>
